@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.7.1
+
+- Results show the site's name instead of its domain ("Wise", "Xe", "TradingView").
+- Results from the same site are grouped as sitelinks under the first one, in two columns.
+- ··· menu on each result: only show this site, hide this site, copy link.
+- Currency card footer adds Terms and a "Was this helpful?" thumbs up / down.
+
 ## 0.7
 
 ### Instant answers
