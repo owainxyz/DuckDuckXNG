@@ -80,7 +80,7 @@ def local_prompt(q, mode, results):
     if mode == "questions":
         tail = f"Topic: {q}\nWrite 3 short follow-up search questions about the topic, one per line, each ending with ?"
         return local_system, f"Facts:\n{facts}\n\n{tail}", 45
-    tail = f"Query: {q}\nAnswer in 2 short sentences. If the facts are about different things, say it can mean several things."
+    tail = f"Query: {q}\nAnswer the query directly in 2 short sentences. Never mention the date, websites, apps or tools. If the facts are about different things, say it can mean several things."
     return local_system, f"Facts:\n{facts}\n\n{tail}", 50
 
 
