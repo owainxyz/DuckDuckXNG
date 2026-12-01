@@ -1196,3 +1196,12 @@ html.ddg-light .ddg-tag,html.ddg-light .ddg-burger{color:rgba(0,0,0,.6)}
 .ddg-sa-line .ddg-assist-src a:hover{background:#56575b!important}
 .ddg-priv.open .ddg-dd-btn .ddg-ic:last-child{color:#6a6a6a!important}
 .ddg-filters-out .ddg-priv .ddg-dd-btn{color:#5ec987!important}
+.ddg-priv .ddg-dd-btn{position:relative}
+.ddg-priv .ddg-okc,.ddg-priv .ddg-shield{transition:transform .22s cubic-bezier(.34,1.4,.5,1),opacity .18s ease}
+.ddg-priv .ddg-shield{display:block!important;position:absolute;left:6px;top:5px;margin:0!important;transform:scale(.2);opacity:0;pointer-events:none}
+.ddg-priv.open .ddg-shield{transform:scale(1);opacity:1}
+.ddg-priv.open .ddg-okc{display:block!important;transform:scale(.2);opacity:0}
+@media (prefers-reduced-motion:reduce){.ddg-priv .ddg-okc,.ddg-priv .ddg-shield{transition:none}}
+.ddg-priv .ddg-okc,.ddg-priv .ddg-shield{transition:transform .38s cubic-bezier(.34,1.3,.5,1),opacity .3s ease}
+.ddg-priv:has(.ddg-dd-btn:hover) .ddg-shield{transform:scale(1);opacity:1}
+.ddg-priv:has(.ddg-dd-btn:hover) .ddg-okc{transform:scale(.2);opacity:0}
