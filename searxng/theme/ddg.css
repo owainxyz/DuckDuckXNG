@@ -1211,7 +1211,6 @@ html.ddg-light .ddg-tag,html.ddg-light .ddg-burger{color:rgba(0,0,0,.6)}
 .ddg-sa:has(.ddg-sa-status)::before{padding:1.5px;background:conic-gradient(from var(--ddgA),transparent 0 24%,rgba(93,73,255,.55) 30%,rgba(150,60,200,.5) 38%,rgba(255,63,22,.6) 46%,transparent 50% 74%,rgba(93,73,255,.55) 80%,rgba(150,60,200,.5) 88%,rgba(255,63,22,.6) 96%,transparent 100%);animation-duration:4.5s}
 @media (prefers-reduced-motion:reduce){.ddg-sa::before{animation:none}}
 html.ddg-light .ddg-sa::before{opacity:.6}
-.ddg-sa:not(:has(.ddg-sa-status))::before{animation-play-state:paused}
 .ddg-sa-outer:not([hidden]):not(.ddg-out) .ddg-sa-foot{animation:ddgFootIn .22s ease .2s both}
 @keyframes ddgFootIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.ddg-sa-outer .ddg-sa-foot{animation:none!important}}
