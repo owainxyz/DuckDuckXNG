@@ -10,7 +10,7 @@
 
 ### Search Assist
 - New sparkle icon; the header button morphs to a lone sparkle on hover.
-- Thin two-arc border that keeps spinning slowly around the card.
+- Thin two-arc border that spins while an answer loads, then holds a second and fades out.
 - Card slides open, grows smoothly as the answer streams in, and the footer fades in.
 - "Was this helpful?" thumbs under the card.
 
