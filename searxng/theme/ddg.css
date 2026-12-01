@@ -1212,3 +1212,6 @@ html.ddg-light .ddg-tag,html.ddg-light .ddg-burger{color:rgba(0,0,0,.6)}
 @media (prefers-reduced-motion:reduce){.ddg-sa::before{animation:none}}
 html.ddg-light .ddg-sa::before{opacity:.6}
 .ddg-sa:not(:has(.ddg-sa-status))::before{animation-play-state:paused}
+.ddg-sa-outer:not([hidden]):not(.ddg-out) .ddg-sa-foot{animation:ddgFootIn .22s ease .2s both}
+@keyframes ddgFootIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.ddg-sa-outer .ddg-sa-foot{animation:none!important}}
