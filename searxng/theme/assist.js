@@ -176,17 +176,14 @@
     document.querySelectorAll('#urls article.result:not([data-grp])').forEach(a=>{
       a.dataset.grp=1;const l=a.querySelector('a.url_header');if(!l)return;const h=host(l.href);if(!h)return;
       const p=first[h];if(!p){first[h]=a;return}
-      let box=p.querySelector('.ddg-sl');if(!box){box=el('div','ddg-sl');(p.querySelector('.result_inner')||p).appendChild(box)}
-      if(box.children.length>=4)return;const t=a.querySelector('h3 a');if(!t)return;
-      const it=el('div','ddg-sl-i');const ta=el('a','ddg-sl-t',t.textContent.trim().replace(/\s+[-|–]\s+[^-|–]+$/,''));ta.href=t.href;ta.rel='noreferrer';
-      it.append(ta,el('div','ddg-sl-c',((a.querySelector('.content')||{}).textContent||'').trim()));box.appendChild(it);a.remove()});
+      a.remove()});
   };
   const results=()=>{results0();groupSites()};
   const results0=()=>{
     document.querySelectorAll('#urls article.result').forEach(a=>{
       if(a.dataset.ddg)return;a.dataset.ddg=1;
       const w=a.querySelector('.url_wrapper');const l=a.querySelector('.url_header');
-      if(w&&l){const n=el('span','ddg-site',siteName(host(l.href)));w.prepend(n);rMenu(a,l.href);const o1=w.querySelector('.url_i1');if(o1)o1.textContent=o1.textContent.replace(/\/$/,'')}
+      if(w&&l){const n=el('span','ddg-site',host(l.href).replace(/^www\./,''));w.prepend(n);rMenu(a,l.href);const o1=w.querySelector('.url_i1');if(o1)o1.textContent=o1.textContent.replace(/\/$/,'')}
       const th=a.querySelector('.thumbnail_link');
       if(th){
         const vid=/(^|\.)(youtube\.com|youtu\.be|dailymotion\.com|vimeo\.com|twitch\.tv|tiktok\.com|rumble\.com|bilibili\.com)$/.test(l?host(l.href):'')||a.classList.contains('video-result')||!!a.querySelector('.result_length,.length');
@@ -255,7 +252,7 @@
     if(sug.length){
       const rel=el('div','ddg-related');const h=el('div','ddg-related-h','Searches related to ');h.appendChild(el('b',null,q));rel.appendChild(h);
       sug.slice(0,10).forEach(s=>{const a=el('a','ddg-related-row');const u=new URL('/search',location.href);u.searchParams.set('q',s);a.href=u.pathname+u.search;a.appendChild(icon(IC.search));a.appendChild(el('span',null,s));rel.appendChild(a)});
-      side.appendChild(rel);
+      (document.getElementById('results')||side).appendChild(rel);
     }
     return side;
   };
@@ -339,7 +336,8 @@
       tb(IC.gear,'Change Search Assist settings',()=>{tools.hidden=true;pills.hidden=false;place(false)});
       top.append(head,tools,pills);card.appendChild(top);
       const outer=el('div','ddg-sa-outer');outer.appendChild(card);
-      outer.appendChild(el('div','ddg-sa-foot','Auto-generated based on listed sources. May contain inaccuracies.'));
+      const ft=el('div','ddg-sa-foot');ft.append(el('span',null,'Auto-generated based on listed sources. May contain inaccuracies.'));
+      const hp=el('span','ddg-sa-help','Was this helpful?');[IC.thumb,IC.thumb].forEach((d,i)=>{const b=el('button','ddg-sa-th'+(i?' dn':''));b.type='button';b.appendChild(icon(d));b.addEventListener('click',()=>{hp.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on')});hp.appendChild(b)});ft.append(hp);outer.appendChild(ft);
       urls.prepend(outer);if(explicit)outer.dataset.explicit=1;
     }
     const asky=/^(who|what|when|where|why|how|which|is|are|was|were|do|does|did|can|could|should|will|would|has|have|explain|define)\b/i.test(q)||/\?$/.test(q);
@@ -1132,6 +1130,7 @@
     if(location.hash.startsWith('#chat')){const id=decodeURIComponent(location.hash.slice(6));setTimeout(()=>{openChat(null,'');const c=id&&chatsLoad().find(x=>x.id===id);if(c)chatLoad(c)},0)}
     if(!document.body.classList.contains('results_endpoint')){document.title='DuckDuckXNG';return}
     if(qi&&qi.value.trim())document.title=qi.value.trim()+' at DuckDuckXNG';
+    const sh=document.getElementById('search_header');if(sh&&!sh.querySelector('.ddg-tag')){const t=el('a','ddg-tag','Private. Self-hosted.');t.href='/';const m=el('a','ddg-burger');m.href='/preferences';m.setAttribute('aria-label','Open menu');m.appendChild(icon('M3 6h18v1.5H3zm0 5.25h18v1.5H3zM3 16.5h18V18H3z'));sh.append(t,m)}
     header();filters();answersBox();results();catLayout();sidebar();
     const urls0=document.getElementById('urls');
     if(urls0&&qi&&qi.value.trim()&&!urls0.querySelector('article.result')){[...urls0.children].forEach(c=>c.hidden=true);const nr=el('div','ddg-noresults');nr.append('No results found for ',el('b',null,qi.value.trim()),'.');urls0.prepend(nr)}
