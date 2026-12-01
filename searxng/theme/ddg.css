@@ -1148,3 +1148,20 @@ html.ddg-light .ddg-tag,html.ddg-light .ddg-burger{color:rgba(0,0,0,.6)}
 .ddg-sa-chatb .ddg-ic{width:20px!important;height:20px!important}
 .ddg-sa-help{margin-right:-4px!important}
 #urls .result p.content{display:-webkit-box!important;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.ddg-sa-toggle{padding:0 8px 0 7px!important;height:28px;box-sizing:border-box;gap:5px!important;margin-top:3px}
+.ddg-sa-toggle.on{background:#23252a!important}
+.ddg-sa-toggle.on,.ddg-sa-toggle.on .ddg-ic,.ddg-sa-toggle.on:hover{color:#adc2fc!important}
+.ddg-sa-toggle .ddg-ic{width:16px!important;height:16px!important;overflow:visible}
+.ddg-sa-toggle .ddg-ic path{transform-box:view-box;transition:transform .2s ease,opacity .2s ease}
+.ddg-sa-toggle .ddg-ic path:nth-child(-n+3){transform-origin:0 12px}
+.ddg-sa-toggle .ddg-ic path:nth-child(4){transform-origin:15.75px 9.75px}
+.ddg-sa-toggle:hover .ddg-ic path:nth-child(-n+3){opacity:0;transform:scaleX(.4)}
+.ddg-sa-toggle:hover .ddg-ic path:nth-child(4){transform:translate(-3.75px,2.25px) scale(1.27)}
+.category_button .ddg-ic-all{width:14px!important;height:14px!important;margin-right:0!important}
+.ddg-more-btn .ddg-ic,.ddg-filters-out .ddg-dd-btn .ddg-ic:last-child{width:16px!important;height:16px!important}
+.ddg-filters-out .ddg-dd:not(.ddg-hot):not(.ddg-priv) .ddg-dd-btn{color:#b0b0b0!important}
+.ddg-filters-out{padding-top:8px!important}
+.category_button .ddg-ic-all{width:15px!important;height:15px!important}
+.category_button>*{position:relative;top:-1px}
+.ddg-ai-link{position:relative;top:1px}
+.ddg-more-btn{position:relative;top:-1px}

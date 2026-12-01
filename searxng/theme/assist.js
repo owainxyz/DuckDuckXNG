@@ -15,7 +15,8 @@
     chev:'M7.41 8.59 12 13.17l4.59-4.58L18 10l-6 6-6-6z',
     right:'M8.59 16.59 13.17 12 8.59 7.41 10 6l6 6-6 6z',
     play:'M8 5v14l11-7z',
-    spark:'M3 6.2h9.5V8H3z|M3 11.1h9.5v1.8H3z|M3 16h18v1.8H3z|M18 .6c.55 3.1 1.7 4.4 5 5.1-3.3.7-4.45 2-5 5.1-.55-3.1-1.7-4.4-5-5.1 3.3-.7 4.45-2 5-5.1z',
+    spark:'M0 8.95h6.3v1.6H0z|M0 14.95h12.5v1.6H0z|M0 20.95h16.5v1.6H0z|M15.75 1.5Q17.75 7.75 24 9.75 17.75 11.75 15.75 18 13.75 11.75 7.5 9.75 13.75 7.75 15.75 1.5z',
+    chev2:'M6.53 9.47 12 14.94l5.47-5.47 1.06 1.06L12 17.06l-6.53-6.53z',
     chat:'M12 3C6.9 3 3 6.6 3 11c0 2.3 1.1 4.4 2.9 5.8L5.2 21l4.2-2.2c.8.2 1.7.3 2.6.3 5.1 0 9-3.6 9-8s-3.9-8.1-9-8.1Zm0 2c4 0 7 2.7 7 6s-3 6-7 6c-.9 0-1.7-.1-2.5-.4l-1.6.8.3-1.8C6.2 14.5 5 12.9 5 11c0-3.3 3-6 7-6Z|M12 7.5l.9 2.6 2.6.9-2.6.9-.9 2.6-.9-2.6-2.6-.9 2.6-.9z',
     copy:'M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1Zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2Zm0 16H8V7h11v14Z',
     info:'M11 7h2v2h-2zm0 4h2v6h-2zm1-9C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2Zm0 18c-4.4 0-8-3.6-8-8s3.6-8 8-8 8 3.6 8 8-3.6 8-8 8Z',
@@ -50,12 +51,12 @@
     const btns=[...cc.querySelectorAll('.category_button')];
     const keep=['general','images','videos','news'];
     const label={general:'All',images:'Images',videos:'Videos',news:'News',map:'Maps',music:'Music',it:'IT',science:'Science',files:'Files','social media':'Social'};
-    const more=el('div','ddg-more');const mb=el('button','ddg-more-btn','More');mb.type='button';mb.appendChild(icon(IC.chev));
+    const more=el('div','ddg-more');const mb=el('button','ddg-more-btn','More');mb.type='button';mb.appendChild(icon(IC.chev2));
     const menu=el('div','ddg-more-menu');more.append(mb,menu);
     btns.forEach(b=>{
       const k=(b.name||'').replace('category_','');const n=b.querySelector('.category_name');
       if(n)n.textContent=label[k]||n.textContent;
-      if(k==='general')b.prepend(icon(IC.search,'ddg-ic-all'));
+      if(k==='general'){const q=svg16(D16.search);q.setAttribute('class','ddg-ic ddg-ic-all');b.prepend(q)}
       if(!keep.includes(k)){menu.appendChild(b);if(b.classList.contains('selected'))mb.classList.add('selected')}
     });
     cc.insertBefore(more,cc.querySelector('#selected-categories'));
@@ -87,7 +88,7 @@
     f.querySelectorAll('select').forEach(sel=>{
       const dd=el('div','ddg-dd');const btn=el('button','ddg-dd-btn');btn.type='button';
       const lab=el('span');const cur=()=>sel.options[sel.selectedIndex];lab.textContent=cur()?cur().textContent:'';
-      btn.append(lab,icon(IC.chev));
+      btn.append(lab,icon(IC.chev2));
       const menu=el('div','ddg-dd-menu');
       [...sel.options].forEach(o=>{const it=el('button','ddg-dd-item'+(o.selected?' on':''),o.textContent);it.type='button';
         it.addEventListener('click',e=>{e.stopPropagation();if(o.selected){dd.classList.remove('open');return}sel.value=o.value;lab.textContent=o.textContent;dd.classList.remove('open');sel.form?sel.form.submit():null});
@@ -150,7 +151,7 @@
       if(lang&&nx(lang)){const on=lang.value!=='all';const tg=el('button','ddg-rtog'+(on?' on':''));tg.type='button';tg.title='Region';tg.appendChild(el('i'));nx(lang).classList.toggle('ddg-dd-off',!on);lang.before(tg);
         tg.addEventListener('click',()=>{if(lang.value!=='all'){localStorage.setItem('ddg-region',lang.value);lang.value='all'}else lang.value=localStorage.getItem('ddg-region')||'en-GB';tg.classList.toggle('on');(lang.form||form).submit()})}
       if(lang&&nx(lang)&&lang.value!=='all')nx(lang).classList.add('ddg-hot');if(safe&&nx(safe)&&safe.value!=='1')nx(safe).classList.add('ddg-hot');if(tr&&nx(tr)&&tr.value)nx(tr).classList.add('ddg-hot');
-      const pv=el('div','ddg-dd ddg-priv');const pb=el('button','ddg-dd-btn');pb.type='button';pb.append(icon(IC.okc,'ddg-okc'),el('span',null,'Private'),icon(IC.chev));
+      const pv=el('div','ddg-dd ddg-priv');const pb=el('button','ddg-dd-btn');pb.type='button';pb.append(icon(IC.okc,'ddg-okc'),el('span',null,'Private'),icon(IC.chev2));
       const pm=el('div','ddg-dd-menu');const ci=el('button','ddg-dd-item','Clear AI chats');ci.type='button';ci.addEventListener('click',e=>{e.stopPropagation();localStorage.removeItem('ddg-chats');ci.textContent='Cleared'});pm.appendChild(ci);
       pb.addEventListener('click',e=>{e.stopPropagation();const was=pv.classList.contains('open');document.querySelectorAll('.ddg-dd.open').forEach(x=>x.classList.remove('open'));pv.classList.toggle('open',!was)});
       document.addEventListener('click',()=>pv.classList.remove('open'));pv.append(pb,pm);f.prepend(pv);
