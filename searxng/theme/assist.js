@@ -16,6 +16,7 @@
     right:'M8.59 16.59 13.17 12 8.59 7.41 10 6l6 6-6 6z',
     play:'M8 5v14l11-7z',
     spark:'M0 8.95h6.3v1.6H0z|M0 14.95h12.5v1.6H0z|M0 20.95h16.5v1.6H0z|M15.75 1.5Q17.75 7.75 24 9.75 17.75 11.75 15.75 18 13.75 11.75 7.5 9.75 13.75 7.75 15.75 1.5z',
+    shield:'M12 .5C10 .5 3 2.6 1.4 3.8.8 4.2.5 4.8.5 5.5v8.6c0 4.6 4.8 8.2 11.5 9.6z|M12 .5c2 0 9 2.1 10.6 3.3.6.4.9 1 .9 1.7v8.6c0 4.6-4.8 8.2-11.5 9.6z|M7.2 12.6l3.2 3.2 6.4-6.4',
     chev2:'M6.53 9.47 12 14.94l5.47-5.47 1.06 1.06L12 17.06l-6.53-6.53z',
     chat:'M12 3C6.9 3 3 6.6 3 11c0 2.3 1.1 4.4 2.9 5.8L5.2 21l4.2-2.2c.8.2 1.7.3 2.6.3 5.1 0 9-3.6 9-8s-3.9-8.1-9-8.1Zm0 2c4 0 7 2.7 7 6s-3 6-7 6c-.9 0-1.7-.1-2.5-.4l-1.6.8.3-1.8C6.2 14.5 5 12.9 5 11c0-3.3 3-6 7-6Z|M12 7.5l.9 2.6 2.6.9-2.6.9-.9 2.6-.9-2.6-2.6-.9 2.6-.9z',
     copy:'M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1Zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2Zm0 16H8V7h11v14Z',
@@ -151,8 +152,8 @@
       if(lang&&nx(lang)){const on=lang.value!=='all';const tg=el('button','ddg-rtog'+(on?' on':''));tg.type='button';tg.title='Region';tg.appendChild(el('i'));nx(lang).classList.toggle('ddg-dd-off',!on);lang.before(tg);
         tg.addEventListener('click',()=>{if(lang.value!=='all'){localStorage.setItem('ddg-region',lang.value);lang.value='all'}else lang.value=localStorage.getItem('ddg-region')||'en-GB';tg.classList.toggle('on');(lang.form||form).submit()})}
       if(lang&&nx(lang)&&lang.value!=='all')nx(lang).classList.add('ddg-hot');if(safe&&nx(safe)&&safe.value!=='1')nx(safe).classList.add('ddg-hot');if(tr&&nx(tr)&&tr.value)nx(tr).classList.add('ddg-hot');
-      const pv=el('div','ddg-dd ddg-priv');const pb=el('button','ddg-dd-btn');pb.type='button';pb.append(icon(IC.okc,'ddg-okc'),el('span',null,'Private'),icon(IC.chev2));
-      const pm=el('div','ddg-dd-menu');const ci=el('button','ddg-dd-item','Clear AI chats');ci.type='button';ci.addEventListener('click',e=>{e.stopPropagation();localStorage.removeItem('ddg-chats');ci.textContent='Cleared'});pm.appendChild(ci);
+      const pv=el('div','ddg-dd ddg-priv');const pb=el('button','ddg-dd-btn');pb.type='button';pb.append(icon(IC.okc,'ddg-okc'),icon(IC.shield,'ddg-shield'),el('span',null,'Private'),icon(IC.chev2));
+      const pm=el('div','ddg-dd-menu ddg-pv-pop');const lm=el('a','ddg-pv-learn','Learn More');lm.href='https://github.com/owainxyz/DuckDuckXNG#privacy';lm.target='_blank';lm.rel='noopener';const hs=el('a',null,'Search Settings');hs.href='/preferences';const hp=el('p','ddg-pv-hide','You can hide this reminder in ');hp.appendChild(hs);pm.append(el('p','ddg-pv-t','DuckDuckXNG never tracks your searches.'),lm,el('hr'),hp);pm.addEventListener('click',e=>e.stopPropagation());
       pb.addEventListener('click',e=>{e.stopPropagation();const was=pv.classList.contains('open');document.querySelectorAll('.ddg-dd.open').forEach(x=>x.classList.remove('open'));pv.classList.toggle('open',!was)});
       document.addEventListener('click',()=>pv.classList.remove('open'));pv.append(pb,pm);f.prepend(pv);
     },0);

@@ -1165,3 +1165,34 @@ html.ddg-light .ddg-tag,html.ddg-light .ddg-burger{color:rgba(0,0,0,.6)}
 .category_button>*{position:relative;top:-1px}
 .ddg-ai-link{position:relative;top:1px}
 .ddg-more-btn{position:relative;top:-1px}
+.ddg-dd-btn .ddg-ic:last-child{transition:transform .2s ease}
+.ddg-dd.open .ddg-dd-btn .ddg-ic:last-child{transform:rotate(180deg)}
+.ddg-filters-out .ddg-priv .ddg-dd-btn:hover,.ddg-filters-out .ddg-priv.open .ddg-dd-btn{background:none!important;color:#5ec987!important}
+.ddg-priv .ddg-shield{display:none;width:18px;height:18px;margin-right:4px}
+.ddg-priv.open .ddg-okc{display:none}
+.ddg-priv.open .ddg-shield{display:block}
+.ddg-shield path:nth-child(1){fill:#269b61}
+.ddg-shield path:nth-child(2){fill:#38b26a}
+.ddg-shield path:nth-child(3){fill:none;stroke:#181818;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.ddg-priv .ddg-pv-pop{top:34px;left:3px;width:284px;min-width:0;max-height:none;overflow:visible;box-sizing:border-box;padding:15px 16px 16px;background:#222;border-radius:16px;box-shadow:0 4px 16px rgba(0,0,0,.18);white-space:normal;cursor:default}
+.ddg-pv-pop p{margin:0}
+.ddg-pv-t{font-size:14px;line-height:20px;font-weight:400;color:#fff}
+.ddg-pv-learn{display:inline-block;margin-top:12px;font-size:14px;line-height:20px;font-weight:400;color:#75b6eb!important;text-decoration:none}
+.ddg-pv-learn:hover{text-decoration:underline}
+.ddg-pv-pop hr{border:0;border-top:1px solid #3d3d3d;margin:12px 4px 11px}
+.ddg-pv-hide{font-size:13px;line-height:18px;color:#aaa}
+.ddg-pv-hide a{color:#aaa!important;text-decoration:underline;text-underline-offset:2px}
+.ddg-pv-hide a:hover{color:#eee!important}
+.result .ddg-site{font-weight:400!important}
+.ddg-sa-h{color:#cacaca!important}
+.ddg-sa-tb{color:#aaa}
+.ddg-sa-line .ddg-assist-src a{background:#4b4c50!important}
+.ddg-sa-more,.ddg-sa-chatb{background:#222!important;border-color:#333!important}
+.ddg-sa-more:hover,.ddg-sa-chatb:hover{background:#2a2a2a!important}
+.ddg-sa-th .ddg-ic{width:18px!important;height:18px!important}
+.ddg-pv-hide{white-space:nowrap}
+.ddg-priv .ddg-pv-pop{padding:16px 16px 15px}
+.ddg-filters-out .ddg-dd:not(.ddg-hot):not(.ddg-priv) .ddg-dd-btn:hover,.ddg-filters-out .ddg-dd.open:not(.ddg-hot):not(.ddg-priv) .ddg-dd-btn{color:#fff!important}
+.ddg-sa-line .ddg-assist-src a:hover{background:#56575b!important}
+.ddg-priv.open .ddg-dd-btn .ddg-ic:last-child{color:#6a6a6a!important}
+.ddg-filters-out .ddg-priv .ddg-dd-btn{color:#5ec987!important}
