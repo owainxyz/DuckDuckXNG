@@ -15,14 +15,14 @@
     chev:'M7.41 8.59 12 13.17l4.59-4.58L18 10l-6 6-6-6z',
     right:'M8.59 16.59 13.17 12 8.59 7.41 10 6l6 6-6 6z',
     play:'M8 5v14l11-7z',
-    spark:'M3 6.2h9.5V8H3z|M3 11.1h9.5v1.8H3z|M3 16h18v1.8H3z|M18 1.8l1.15 2.95L22.1 5.9l-2.95 1.15L18 10l-1.15-2.95L13.9 5.9l2.95-1.15z',
+    spark:'M3 6.2h9.5V8H3z|M3 11.1h9.5v1.8H3z|M3 16h18v1.8H3z|M18 .6c.55 3.1 1.7 4.4 5 5.1-3.3.7-4.45 2-5 5.1-.55-3.1-1.7-4.4-5-5.1 3.3-.7 4.45-2 5-5.1z',
     chat:'M12 3C6.9 3 3 6.6 3 11c0 2.3 1.1 4.4 2.9 5.8L5.2 21l4.2-2.2c.8.2 1.7.3 2.6.3 5.1 0 9-3.6 9-8s-3.9-8.1-9-8.1Zm0 2c4 0 7 2.7 7 6s-3 6-7 6c-.9 0-1.7-.1-2.5-.4l-1.6.8.3-1.8C6.2 14.5 5 12.9 5 11c0-3.3 3-6 7-6Z|M12 7.5l.9 2.6 2.6.9-2.6.9-.9 2.6-.9-2.6-2.6-.9 2.6-.9z',
     copy:'M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1Zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2Zm0 16H8V7h11v14Z',
     info:'M11 7h2v2h-2zm0 4h2v6h-2zm1-9C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2Zm0 18c-4.4 0-8-3.6-8-8s3.6-8 8-8 8 3.6 8 8-3.6 8-8 8Z',
     sliders:'M3 6h9v2H3zM17 6h4v2h-4zM12 4h3v6h-3z|M3 16h4v2H3zM12 16h9v2h-9zM7 14h3v6H7z',
     arrow:'M12 4l-1.4 1.4 5.6 5.6H4v2h12.2l-5.6 5.6L12 20l8-8z',
     x:'M18.3 5.7 12 12l6.3 6.3-1.4 1.4L12 13.4l-6.3 6.3-1.4-1.4L10.6 12 4.3 5.7l1.4-1.4L12 10.6l6.3-6.3z',
-    gear:'M19.4 13a7.5 7.5 0 0 0 0-2l2-1.6-2-3.4-2.4 1a7.6 7.6 0 0 0-1.7-1L15 3.5h-4l-.4 2.5a7.6 7.6 0 0 0-1.7 1l-2.4-1-2 3.4 2 1.6a7.5 7.5 0 0 0 0 2l-2 1.6 2 3.4 2.4-1a7.6 7.6 0 0 0 1.7 1l.4 2.5h4l.4-2.5a7.6 7.6 0 0 0 1.7-1l2.4 1 2-3.4zM13 15a3 3 0 1 1 0-6 3 3 0 0 1 0 6z'
+    gear:'M19.43 12.98c.04-.32.07-.64.07-.98s-.03-.66-.07-.98l2.11-1.65c.19-.15.24-.42.12-.64l-2-3.46a.5.5 0 0 0-.61-.22l-2.49 1c-.52-.4-1.08-.73-1.69-.98l-.38-2.65A.49.49 0 0 0 14 2h-4c-.25 0-.46.18-.49.42l-.38 2.65c-.61.25-1.17.59-1.69.98l-2.49-1a.5.5 0 0 0-.61.22l-2 3.46c-.13.22-.07.49.12.64l2.11 1.65c-.04.32-.07.65-.07.98s.03.66.07.98l-2.11 1.65c-.19.15-.24.42-.12.64l2 3.46c.12.22.39.3.61.22l2.49-1c.52.4 1.08.73 1.69.98l.38 2.65c.03.24.24.42.49.42h4c.25 0 .46-.18.49-.42l.38-2.65c.61-.25 1.17-.59 1.69-.98l2.49 1c.23.09.49 0 .61-.22l2-3.46c.12-.22.07-.49-.12-.64zm-1.98-1.71c.04.31.05.52.05.73s-.02.43-.05.73l-.14 1.13.89.7 1.08.84-.7 1.21-1.27-.51-1.04-.42-.9.68c-.43.32-.84.56-1.25.73l-1.06.43-.16 1.13-.2 1.35h-1.4l-.19-1.35-.16-1.13-1.06-.43c-.43-.18-.83-.41-1.23-.71l-.91-.7-1.06.43-1.27.51-.7-1.21 1.08-.84.89-.7-.14-1.13c-.03-.31-.05-.54-.05-.74s.02-.43.05-.73l.14-1.13-.89-.7-1.08-.84.7-1.21 1.27.51 1.04.42.9-.68c.43-.32.84-.56 1.25-.73l1.06-.43.16-1.13.2-1.35h1.39l.19 1.35.16 1.13 1.06.43c.43.18.83.41 1.23.71l.91.7 1.06-.43 1.27-.51.7 1.21-1.07.85-.89.7zM12 8c-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4-1.79-4-4-4zm0 6c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2z'
   };
   const store={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
   const mqLight=matchMedia('(prefers-color-scheme: light)');
@@ -74,7 +74,7 @@
     new MutationObserver(sync).observe(document.getElementById('urls')||document.body,{childList:true,subtree:false,attributes:true,attributeFilter:['hidden']});
     setTimeout(sync,0);
     right.appendChild(sa);
-    const ai=el('a','ddg-ai-link','Ask AI');ai.href='#';ai.prepend(icon(IC.chat));
+    const ai=el('a','ddg-ai-link','Ask AI');ai.href='#';ai.prepend(svg16(D16.ai));
     ai.addEventListener('click',e=>{e.preventDefault();const q=((document.getElementById('q')||{}).value||'').trim();openChat([],q)});
     right.appendChild(ai);
     const pref=document.querySelector('#links_on_top .link_on_top_preferences');
@@ -351,7 +351,7 @@
     let answer='';
     const line=el('div','ddg-sa-line');const body=el('span','ddg-assist-body');line.appendChild(body);
     const ctl=el('div','ddg-sa-morew');ctl.hidden=true;
-    const chatb=el('button','ddg-sa-chatb');chatb.type='button';chatb.title='Ask a follow-up';chatb.appendChild(icon(IC.chat));
+    const chatb=el('button','ddg-sa-chatb');chatb.type='button';chatb.title='Ask a follow-up';chatb.appendChild(icon('M12 3C6.9 3 3 6.6 3 11c0 2.3 1.1 4.4 2.9 5.8L5.2 21l4.2-2.2c.8.2 1.7.3 2.6.3 5.1 0 9-3.6 9-8s-3.9-8-9-8Zm-.8 4.5v2.7H8.5v1.6h2.7v2.7h1.6v-2.7h2.7v-1.6h-2.7V7.5z'));
     const ext=el('div','ddg-sa-ext');ext.hidden=true;
     const ctx=()=>[{role:'user',content:q},{role:'assistant',content:answer}];
     const fu=followup(ctx,true);fu.hidden=true;
@@ -719,7 +719,7 @@
     const u=new URL('/search',location.href);u.searchParams.set('q',q);u.searchParams.set('category_videos','1');
     const lang=document.getElementById('language');if(lang)u.searchParams.set('language',lang.value);
     const sec=el('section');sec.id='ddg-videos';sec.hidden=true;
-    const anchor=urls.querySelectorAll('article.result')[2];if(!anchor)return;anchor.after(sec);
+    const anchor=urls.querySelectorAll('article.result')[5]||urls.querySelectorAll('article.result')[2];if(!anchor)return;anchor.after(sec);
     assistGate.then(()=>fetch(u.pathname+u.search,{credentials:'same-origin'})).then(r=>r.text()).then(html=>{
       const doc=new DOMParser().parseFromString(html,'text/html');
       const vs=[...doc.querySelectorAll('article.result')].map(a=>{
@@ -1130,7 +1130,8 @@
     if(location.hash.startsWith('#chat')){const id=decodeURIComponent(location.hash.slice(6));setTimeout(()=>{openChat(null,'');const c=id&&chatsLoad().find(x=>x.id===id);if(c)chatLoad(c)},0)}
     if(!document.body.classList.contains('results_endpoint')){document.title='DuckDuckXNG';return}
     if(qi&&qi.value.trim())document.title=qi.value.trim()+' at DuckDuckXNG';
-    const sh=document.getElementById('search_header');if(sh&&!sh.querySelector('.ddg-tag')){const t=el('a','ddg-tag','Private. Self-hosted.');t.href='/';const m=el('a','ddg-burger');m.href='/preferences';m.setAttribute('aria-label','Open menu');m.appendChild(icon('M3 6h18v1.5H3zm0 5.25h18v1.5H3zM3 16.5h18V18H3z'));sh.append(t,m)}
+    const sh=document.getElementById('search_header');if(sh&&!sh.querySelector('.ddg-tag')){const t=el('a','ddg-tag','Private. Self-hosted.');t.href='/';const m=el('a','ddg-burger');m.href='/preferences';m.setAttribute('aria-label','Open menu');m.appendChild(svg16(D16.burger,'0 0 20 20'));sh.append(t,m)}
+    if(!document.querySelector('.ddg-sharefb')){const f=el('a','ddg-sharefb','Share Feedback');f.href='https://github.com/owainxyz/DuckDuckXNG/issues';f.target='_blank';f.rel='noreferrer';document.body.appendChild(f)}
     header();filters();answersBox();results();catLayout();sidebar();
     const urls0=document.getElementById('urls');
     if(urls0&&qi&&qi.value.trim()&&!urls0.querySelector('article.result')){[...urls0.children].forEach(c=>c.hidden=true);const nr=el('div','ddg-noresults');nr.append('No results found for ',el('b',null,qi.value.trim()),'.');urls0.prepend(nr)}
