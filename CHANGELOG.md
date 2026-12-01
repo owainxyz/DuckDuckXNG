@@ -1,5 +1,24 @@
 # Changelog
 
+## 0.8
+
+### Layout
+- Results page spacing, gutter, search box width, tabs and filter row lined up with the real thing.
+- Results show the bare domain, same-site duplicates are dropped, snippets clamp to 3 lines.
+- "Searches related to" moved under the results; videos come after the 6th result.
+- Header tagline and menu button, a Share Feedback button, outline settings gear.
+
+### Search Assist
+- New sparkle icon; the header button morphs to a lone sparkle on hover.
+- Thin two-arc border that spins while an answer loads and stops when it's done.
+- Card slides open, grows smoothly as the answer streams in, and the footer fades in.
+- "Was this helpful?" thumbs under the card.
+
+### Filters
+- Private shows a popover; its tick swaps to a shield on hover and open.
+- Thinner chevrons that flip when a menu is open; region switch goes grey when off.
+- Colours and hover states matched across the header, filters, card and results.
+
 ## 0.7.1
 
 - Results show the site's name instead of its domain ("Wise", "Xe", "TradingView").
