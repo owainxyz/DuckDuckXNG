@@ -357,7 +357,7 @@ searxng/
   settings.yml            engines, timeouts, hostname priorities
   favicons.toml           favicon cache and resolver
   py/ddgfix.py            SearXNG plugin: DuckDuckGo-style bangs, drops broken links
-  py/favres.py            result icons: DuckDuckGo, then the parent domain, then Google
+  py/favres.py            result icons: DuckDuckGo, parent domain, Google, the site, a letter
   theme/ddg.css           the look
   theme/assist.js         Search Assist, chat, instant answers, layout
   theme/ddg/              logo, favicon and font

@@ -3,7 +3,7 @@
 ## 0.8.1
 
 - Search engine icon shows up when you add DuckDuckXNG to your browser (the icon is now embedded in `opensearch.xml`).
-- Result icons fall back to the parent domain, then Google, when DuckDuckGo has none (www.chess.com now gets its icon).
+- Every result has an icon. When DuckDuckGo has none, it tries the parent domain (www.chess.com gets chess.com's), then Google, then the site's own icon, and finally a coloured letter.
 
 ## 0.8
 
