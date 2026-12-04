@@ -32,6 +32,7 @@ services:
         cp /etc/searxng/theme/ddg/logo.svg $$d/img/favicon.svg; rm -f $$d/img/favicon.svg.br $$d/img/favicon.svg.gz
         t=/usr/local/searxng/searx/templates/simple
         sed -i -e 's#<LongName>.*</LongName>#<LongName>DuckDuckXNG</LongName>#' -e 's#<Description>.*</Description>#<Description>Search DuckDuckXNG</Description>#' $$t/opensearch.xml
+        sed -i "s#<Image [^>]*>.*</Image>#<Image width=\"32\" height=\"32\" type=\"image/x-icon\">data:image/x-icon;base64,$$(base64 -w0 /etc/searxng/theme/ddg/favicon.ico)</Image>#" $$t/opensearch.xml
         sed -i 's#{{- q|e }} - {% endif %}#{{- q|e }} at {% endif %}#' $$t/results.html
         sed -i -E "s#(min\.(css|js)'\) \}\})(\?v=[0-9]+)?#\1?v=$$(date +%s)#g" $$t/base.html
         exec /usr/local/searxng/entrypoint.sh

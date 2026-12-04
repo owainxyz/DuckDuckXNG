@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.8.1
+
+- Search engine icon shows up when you add DuckDuckXNG to your browser (the icon is now embedded in `opensearch.xml`).
+- Result icons fall back to the parent domain, then Google, when DuckDuckGo has none (www.chess.com now gets its icon).
+
 ## 0.8
 
 ### Layout
