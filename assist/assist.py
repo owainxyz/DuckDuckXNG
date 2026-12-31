@@ -31,6 +31,7 @@ SHOTS = [
 ]
 # one ctx size and no unload for GPU backends: a different num_ctx or an expiry makes Ollama reload the model, which stalls the desktop
 GPU_CTX = 8192
+LOCAL_CTX = 1536
 GPU_KEEP = os.environ.get("GPU_KEEP_ALIVE", "-1")
 try:
     GPU_KEEP = int(GPU_KEEP)
@@ -117,10 +118,35 @@ def warm():
     while True:
         try:
             with call(b[0], {"model": b[0]["model"], "messages": [{"role": "system", "content": local_system}, {"role": "user", "content": "Facts:\n- "}], "stream": False, "keep_alive": -1,
-                             "options": {"num_predict": 1, "num_ctx": 512, "temperature": 0, "num_thread": 2}}, 300):
+                             "options": {"num_predict": 1, "num_ctx": LOCAL_CTX, "temperature": 0, "num_thread": 2}}, 300):
                 return
         except Exception:
             time.sleep(10)
+
+
+hits = {}
+hits_lock = threading.Lock()
+LIMITS = {"GET": (30, 60), "POST": (30, 60)}
+
+
+def limited(headers, method):
+    ip = (headers.get("Cf-Connecting-Ip") or "").strip()
+    if not ip:
+        return False
+    n, win = LIMITS[method]
+    now = time.time()
+    with hits_lock:
+        k = method + ip
+        h = [t for t in hits.get(k, ()) if now - t < win]
+        if len(h) >= n:
+            hits[k] = h
+            return True
+        h.append(now)
+        hits[k] = h
+        if len(hits) > 5000:
+            for x in [x for x, v in hits.items() if not v or now - v[-1] > 120]:
+                hits.pop(x, None)
+    return False
 
 
 ia_cache = {}
@@ -173,6 +199,8 @@ class H(BaseHTTPRequestHandler):
         a = urllib.parse.parse_qs(u.query)
         kind = (a.get("ia") or [""])[0]
         q = (a.get("q") or [""])[0][:80].strip()
+        if limited(self.headers, "GET"):
+            return self.send_error(429)
         if u.path != "/assist" or kind not in ("define", "weather") or not q:
             return self.send_error(404)
         key = kind + "\0" + q.lower()
@@ -208,6 +236,8 @@ class H(BaseHTTPRequestHandler):
         n = int(self.headers.get("Content-Length") or 0)
         if n <= 0 or n > 20000:
             return self.send_error(413)
+        if limited(self.headers, "POST"):
+            return self.send_error(429)
         try:
             data = json.loads(self.rfile.read(n))
             q = str(data.get("q", ""))[:300].strip()
@@ -241,7 +271,7 @@ class H(BaseHTTPRequestHandler):
             shots = []
             if b["local"]:
                 system, user, limit = local_prompt(q, mode, results)
-                opts = {"num_predict": limit, "num_ctx": 512, "temperature": 0, "num_thread": 2}
+                opts = {"num_predict": limit, "num_ctx": LOCAL_CTX, "temperature": 0, "num_thread": 2}
                 keep = -1
             else:
                 ctx = "\n".join(f"- {str(r.get('title',''))[:100]}: {str(r.get('content',''))[:400]}" for r in results)
@@ -320,7 +350,7 @@ class H(BaseHTTPRequestHandler):
         self.end_headers()
         try:
             if b["local"]:
-                opts = {"num_predict": 260, "num_ctx": 1536, "temperature": 0.3, "num_thread": 2}
+                opts = {"num_predict": 260, "num_ctx": LOCAL_CTX, "temperature": 0.3, "num_thread": 2}
                 keep = -1
             else:
                 opts = {"num_predict": 700, "num_ctx": GPU_CTX, "temperature": 0.4}
@@ -353,7 +383,7 @@ class H(BaseHTTPRequestHandler):
             return
         system, user, limit = local_prompt(q, mode, results)
         body = {"model": b[0]["model"], "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}], "stream": True, "keep_alive": -1,
-                "options": {"num_predict": limit, "num_ctx": 512, "temperature": 0, "num_thread": 2}}
+                "options": {"num_predict": limit, "num_ctx": LOCAL_CTX, "temperature": 0, "num_thread": 2}}
         out = []
         with locks[b[0]["url"]], call(b[0], body, 120) as r:
             for line in r:

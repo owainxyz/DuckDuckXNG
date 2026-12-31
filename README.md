@@ -166,7 +166,7 @@ tailscale serve --bg --https=443 http://127.0.0.1:8888
 ```
 
 > [!WARNING]
-> SearXNG's rate limiter is off in `settings.yml`, and Search Assist runs a model for every search. If you open it to the internet, turn the limiter on (`server.limiter: true`, which needs Valkey/Redis) or put authentication in front.
+> SearXNG's rate limiter is off in `settings.yml`, and Search Assist runs a model for every search. Behind Cloudflare, `/assist` is limited to 30 requests a minute per visitor; behind anything else it has no limit. If you open it to the internet, turn the limiter on (`server.limiter: true`, which needs Valkey/Redis) or put authentication in front.
 
 ### Search engines
 
@@ -174,7 +174,7 @@ Engines are set in [`searxng/settings.yml`](searxng/settings.yml). The defaults 
 
 - Google, Brave and Yahoo are on.
 - Engines that are slow or often CAPTCHA'd are off: Bing, Startpage, Qwant, Mojeek and Wikidata.
-- `request_timeout` is 1.5 s with a 2.5 s maximum.
+- `request_timeout` is 2 s with a 6 s maximum; image engines get 5 s.
 
 `hostnames` raises sites such as Wikipedia, Stack Overflow, GitHub and MDN, lowers content farms, and removes Pinterest and Quora. Edit those lists to suit yourself.
 

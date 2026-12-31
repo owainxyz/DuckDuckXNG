@@ -707,7 +707,7 @@
     let row=ul.querySelector('li.ddg-ai-row');const others=ul.querySelectorAll('li:not(.ddg-ai-row)').length;const v=qi.value.trim();
     if(!others||!v){if(row)row.remove();return}
     if(!row){
-      row=el('li','ddg-ai-row');row.appendChild(icon(IC.chat));row.append(el('b'),el('span','ddg-ai-tag','– Ask AI.ai'),el('span','ddg-ai-key','Alt+Enter'));
+      row=el('li','ddg-ai-row');row.appendChild(icon(IC.chat));row.append(el('b'),el('span','ddg-ai-tag','– Ask AI'),el('span','ddg-ai-key','Alt+Enter'));
       row.addEventListener('mousedown',e=>{e.preventDefault();e.stopPropagation();ac.classList.remove('open');goChat(qi.value)});
       row.addEventListener('click',e=>{e.preventDefault();e.stopPropagation()});
     }

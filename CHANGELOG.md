@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.8.2
+
+- CPU-only models keep one context size, so they no longer reload between answers and chat.
+- `/assist` is limited to 30 requests a minute per visitor when it's behind Cloudflare.
+- Image searches no longer come back empty: image engines get 5 s, and other timeouts are tuned.
+- Fixed the "Ask AI" label in suggestions.
+
 ## 0.8.1
 
 - Search engine icon shows up when you add DuckDuckXNG to your browser (the icon is now embedded in `opensearch.xml`).

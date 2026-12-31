@@ -32,9 +32,10 @@ ui:
   infinite_scroll: true
   query_in_title: true
 outgoing:
-  request_timeout: 1.5
-  max_request_timeout: 2.5
+  request_timeout: 2.0
+  max_request_timeout: 6.0
   enable_http2: true
+  keepalive_expiry: 120.0
   pool_connections: 100
   pool_maxsize: 20
 engines:
@@ -71,6 +72,13 @@ engines:
     disabled: true
   - name: duckduckgo images
     disabled: false
+    timeout: 5.0
+  - name: bing images
+    timeout: 5.0
+  - name: wikipedia
+    timeout: 1.2
+  - name: youtube
+    timeout: 3.0
 
 plugins:
   searx.plugins.infinite_scroll.SXNGPlugin:
