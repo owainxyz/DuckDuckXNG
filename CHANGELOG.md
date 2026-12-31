@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.8.3
+
+- Security: SVG icons from other sites are no longer served, since an SVG can run scripts on your search page's address. Sites with only an SVG icon get another icon or a coloured letter.
+- Security: the icon fetcher refuses local and private addresses, including through redirects.
+
 ## 0.8.2
 
 - CPU-only models keep one context size, so they no longer reload between answers and chat.

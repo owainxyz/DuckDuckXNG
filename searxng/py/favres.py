@@ -9,9 +9,11 @@ Order:
 """
 import base64
 import hashlib
+import ipaddress
 import re
+import socket
 from html import unescape
-from urllib.parse import urljoin
+from urllib.parse import urljoin, urlparse
 
 from searx import logger, network
 from searx.favicons.resolvers import duckduckgo, google
@@ -26,7 +28,7 @@ COLOURS = ["#de5833", "#3969ef", "#2e9e5b", "#8a4fd8", "#d9822b", "#c93d6c", "#1
 
 
 def sniff(data: bytes | None) -> str | None:
-    """Mime type if data is a real image (not a 1x1 tracking pixel), else None."""
+    """Mime type if data is a real image (not a 1x1 tracking pixel), else None. SVG can carry scripts, so it is refused."""
     if not data or len(data) < 20:
         return None
     if data[:8] == b"\x89PNG\r\n\x1a\n":
@@ -41,15 +43,30 @@ def sniff(data: bytes | None) -> str | None:
         return "image/jpeg"
     if data[:4] == b"RIFF" and data[8:12] == b"WEBP":
         return "image/webp"
-    head = data[:2048].lstrip().lower()
-    if b"<svg" in head and not head.startswith((b"<!doctype html", b"<html")):
-        return "image/svg+xml"
     return None
+
+
+def public(url: str) -> bool:
+    try:
+        u = urlparse(url)
+        if u.scheme not in ("http", "https") or not u.hostname or u.port not in (None, 80, 443):
+            return False
+        ips = [ipaddress.ip_address(a[4][0].split("%")[0]) for a in socket.getaddrinfo(u.hostname, None, type=socket.SOCK_STREAM)]
+    except (ValueError, OSError):
+        return False
+    ips = [getattr(i, "ipv4_mapped", None) or i for i in ips]
+    return bool(ips) and all(i.is_global and not i.is_multicast for i in ips)
 
 
 def fetch(url: str, timeout: int) -> bytes | None:
     try:
-        r = network.get(url, headers=HEADERS, timeout=timeout, raise_for_httperror=False)
+        for _ in range(4):
+            if not public(url):
+                return None
+            r = network.get(url, headers=HEADERS, timeout=timeout, raise_for_httperror=False, allow_redirects=False)
+            if r.status_code not in (301, 302, 303, 307, 308):
+                break
+            url = urljoin(url, r.headers.get("location", ""))
     except Exception as e:  # pylint: disable=broad-except
         logger.debug("favicon fetch %s failed: %s", url, e)
         return None
@@ -121,14 +138,14 @@ def ddg_fallback(domain: str, timeout: int):
             data, mime = duckduckgo(d, timeout)
         except Exception:  # pylint: disable=broad-except
             data, mime = None, None
-        if data and sniff(data):
-            return data, mime
+        if sniff(data):
+            return data, sniff(data)
     try:
         data, mime = google(host, timeout)
     except Exception:  # pylint: disable=broad-except
         data, mime = None, None
-    if data and sniff(data):
-        return data, mime
+    if sniff(data):
+        return data, sniff(data)
     data, mime = from_site(host, timeout)
     if data:
         return data, mime
